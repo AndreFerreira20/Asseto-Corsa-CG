@@ -5,10 +5,44 @@ function criarCameras(cena, carro) {
     const { Vector3, FreeCamera, Camera } = BABYLON;
 
     // camera 3a pessoa
+    // segue o carro por um pivo atrasado, para dar efeito fluido
+    const zonaMorta = 0.18;
+    const seguirDentro = 4;
+    const seguirFora = 5;
+
+    const pivoCamera = new BABYLON.TransformNode("pivoCamera", cena);
+    pivoCamera.position.copyFrom(carro.position);
+    pivoCamera.rotation.y = carro.rotation.y;
+
     const terceiraPessoa = new FreeCamera("3a pessoa", new Vector3(-7, 3.4, 0), cena);
-    terceiraPessoa.parent = carro;           // anda junto com o carro
-    terceiraPessoa.rotation.y = Math.PI / 2; // olha para +X (frente do carro)
+    // terceiraPessoa.parent = carro;           // anda junto com o carro
+    terceiraPessoa.parent = pivoCamera;           // anda junto com o pivo
+    terceiraPessoa.rotation.y = Math.PI / 2; // olha para +X (frente do pivo)
     terceiraPessoa.rotation.x = 0.22;        // inclina para baixo
+
+    cena.onBeforeRenderObservable.add(( )=> {
+        const dt = cena.getEngine().getDeltaTime() / 1000;
+        
+        if (dt <= 0)
+            return;
+        
+        // vai acompanhar a posicao do carro
+        pivoCamera.position.copyFrom(carro.position);
+
+        // diferenca da direcao do carro e camera
+        let dif = carro.rotation.y - pivoCamera.rotation.y;
+        dif = Math.atan2(Math.sin(dif), Math.cos(dif));
+
+        // parte que passou da zona morta, 0 se tiver dentro
+        const excesso = Math.max(0, Math.abs(dif) - zonaMorta) * Math.sign(dif);
+
+        // fator independente de FPS
+        const frameDentro = 1 - Math.exp(-seguirDentro * dt);
+        const frameFora = 1 - Math.exp(-seguirFora * dt);
+
+        pivoCamera.rotation.y += (dif - excesso) * frameDentro + excesso * frameFora;
+    });
+
 
     // camera no capo
     const capo = new FreeCamera("Capo", new Vector3(1.25, 1.2, 0), cena);
