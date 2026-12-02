@@ -46,7 +46,7 @@ function criarCameras(cena, carroGenerico) {
 
 
     // camera no capo
-    const capo = new FreeCamera("Capo", carroGenerico.capo.clone(), cena);
+    const capo = new FreeCamera("Capo", carroGenerico.cameras.capo.clone(), cena);
     capo.parent = carro;
     capo.rotation.y = Math.PI / 2;
     capo.rotation.x = 0.1;
