@@ -33,7 +33,7 @@ function criarCena(motor, canvas, tipoCarro = "superesportivo") {
 
     // Posiciona o carro sobre a linha de largada, na posicao e direcao
     // derivadas do tracado (ja alinhadas com a pista).
-    carro.raiz.position.x = pista.largada.x;
+    carro.raiz.position.x = pista.largada.x + 30;
     carro.raiz.position.z = pista.largada.z;
     carro.raiz.rotation.y = pista.largada.rotacaoY;
 
