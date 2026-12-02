@@ -24,7 +24,7 @@ function criarTwingo(cena) {
     // Textura
     const TEXTURA_LATARIA = "./src/assets/texturas/";
 
-    const texturaLataria = new BABYLON.Texture(TEXTURA_LATARIA + "lataria.jpg", cena);
+    const texturaLataria = new BABYLON.Texture(TEXTURA_LATARIA + "lataria_ferrugem.jpg", cena);
     texturaLataria.uScale = 1;
     texturaLataria.vScale = 1;
 

@@ -4,11 +4,11 @@
 // lista os carros disponiveis
 const listaCarros = {
     popular: criarTwingo,
-    // superesportivo: criarSuperesportivo,
-    // formula: criarFormula,
+    superesportivo: criarSuperesportivo,
+    formula: criarFormula,
 };
 
-function criarCena(motor, canvas, tipoCarro = "popular") {
+function criarCena(motor, canvas, tipoCarro = "superesportivo") {
     const cena = new BABYLON.Scene(motor);
     cena.clearColor = new BABYLON.Color3(0.6, 0.78, 0.92);
 
@@ -33,14 +33,14 @@ function criarCena(motor, canvas, tipoCarro = "popular") {
 
     // Posiciona o carro sobre a linha de largada, na posicao e direcao
     // derivadas do tracado (ja alinhadas com a pista).
-    carro.raiz.position.x = pista.largada.x;
+    carro.raiz.position.x = pista.largada.x + 30;
     carro.raiz.position.z = pista.largada.z;
     carro.raiz.rotation.y = pista.largada.rotacaoY;
 
     // Liga o controle de movimento do carro (W A S D), com grama e colisao
     habilitarControles(carro, cena, pista, cenario.linhasCerca);
 
-    const cronometro = criarCronometro(cena);
+    const cronometro = criarCronometro(cena, carro);
 
     // Checkpoints da volta (caixas invisiveis).
     criarCheckpoints(cena, pista, carro, (tipo, indice) => {

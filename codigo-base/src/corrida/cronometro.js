@@ -12,15 +12,24 @@ function formatarTempo(ms) {
     return String(min).padStart(2, "0") + ":" + String(seg).padStart(2, "0") + "." + String(mil).padStart(3, "0");
 }
   
-function criarCronometro(cena) {
+function criarCronometro(cena, carro) {
     const elTempo = document.getElementById("hudTempo");
     const elMelhor = document.getElementById("hudMelhor");
 
-    let inicio = performance.now();
+    let inicio = 0;
+    let correndo = false;
     let melhor = null; // so em memoria, sem localStorage
 
+    const posicaoInicial = carro.raiz.position.clone();
+
     cena.onBeforeRenderObservable.add(() => {
-        elTempo.textContent = formatarTempo(performance.now() - inicio);
+        if (!correndo && !carro.raiz.position.equals(posicaoInicial)){
+            correndo = true;
+            inicio = performance.now();
+        }
+
+        if (correndo)
+            elTempo.textContent = formatarTempo(performance.now() - inicio);
     });
 
     // Chamar quando o evento "volta" chegar de criarCheckpoints.
