@@ -16,24 +16,40 @@ function criarMenu(motor, aoIniciar) {
     // Tela do menu: cobre o canvas inteiro
     const tela = AdvancedDynamicTexture.CreateFullscreenUI("menu", true, cenaMenu);
 
-    // Painel em coluna no centro, onde os controles vao sendo empilhados
-    const painel = new StackPanel();
-    painel.width = "320px";
-    painel.verticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER;
-    tela.addControl(painel);
+    // ================================================= // 
+    // Painel inicial
+    const painelInicial = new StackPanel();
+    painelInicial.width = "320px";
+    painelInicial.verticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER;
+    tela.addControl(painelInicial);
 
     const titulo = new TextBlock("titulo", "Assetto Corsa");
     titulo.height = "80px";
     titulo.color = "white";
     titulo.fontSize = 40;
-    painel.addControl(titulo);
+    painelInicial.addControl(titulo);
 
     const botaoIniciar = Button.CreateSimpleButton("botaoIniciar", "Iniciar");
     botaoIniciar.height = "60px";
     botaoIniciar.color = "white";
     botaoIniciar.background = "#c0392b";
     botaoIniciar.onPointerUpObservable.add(aoIniciar);
-    painel.addControl(botaoIniciar);
+    painelInicial.addControl(botaoIniciar);
+
+    
+    // ================================================= //
+    // selecao de paineis
+    // Todo painel novo precisa de tela.addControl(painel) e entrar nessa lista
+
+    const paineis = [painelInicial];
+
+    // Mostra so o painel escolhido e esconde os outros
+    function mostraPainel(painelEscolhido) {
+        for (const p of paineis)
+            p.isVisible = (p === painelEscolhido);
+    }
+
+    mostraPainel(painelInicial); // o menu comeca no painel inicial
 
     return cenaMenu;
 }
