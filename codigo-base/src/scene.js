@@ -40,7 +40,7 @@ function criarCena(motor, canvas, tipoCarro = "superesportivo") {
     // Liga o controle de movimento do carro (W A S D), com grama e colisao
     habilitarControles(carro, cena, pista, cenario.linhasCerca);
 
-    const cronometro = criarCronometro(cena);
+    const cronometro = criarCronometro(cena, carro);
 
     // Checkpoints da volta (caixas invisiveis).
     criarCheckpoints(cena, pista, carro, (tipo, indice) => {
