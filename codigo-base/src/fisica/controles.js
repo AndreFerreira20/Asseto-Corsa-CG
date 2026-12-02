@@ -184,4 +184,11 @@ function habilitarControles(carro, cena, pista, linhasCerca) {
             velocidade = 0;
         }
     });
+
+    function resetarMovimento() {
+        velocidade = 0;
+        volante = 0;
+    }
+
+    return { resetarMovimento };
 }

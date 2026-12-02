@@ -20,7 +20,7 @@ function criarCronometro(cena, carro) {
     let correndo = false;
     let melhor = null; // so em memoria, sem localStorage
 
-    const posicaoInicial = carro.raiz.position.clone();
+    let posicaoInicial = carro.raiz.position.clone();
 
     cena.onBeforeRenderObservable.add(() => {
         if (!correndo && !carro.raiz.position.equals(posicaoInicial)){
@@ -44,5 +44,12 @@ function criarCronometro(cena, carro) {
         inicio = performance.now();
     }
 
-    return { fecharVolta };
+    function resetarVolta(posicaoLargada) {
+        correndo = false;
+        inicio = 0;
+        posicaoInicial = posicaoLargada.clone();
+        elTempo.textContent = formatarTempo(0);
+    }
+
+    return { fecharVolta, resetarVolta };
 }

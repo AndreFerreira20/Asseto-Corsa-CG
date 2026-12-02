@@ -31,22 +31,39 @@ function criarCena(motor, canvas, tipoCarro = "superesportivo") {
 
     const carro = listaCarros[tipoCarro](cena);
 
+    const poseLargada = {
+        x: pista.largada.x + 30,
+        z: pista.largada.z,
+        rotacaoY: pista.largada.rotacaoY,
+    };
+
     // Posiciona o carro sobre a linha de largada, na posicao e direcao
     // derivadas do tracado (ja alinhadas com a pista).
-    carro.raiz.position.x = pista.largada.x + 30;
-    carro.raiz.position.z = pista.largada.z;
-    carro.raiz.rotation.y = pista.largada.rotacaoY;
+    carro.raiz.position.x = poseLargada.x;
+    carro.raiz.position.z = poseLargada.z;
+    carro.raiz.rotation.y = poseLargada.rotacaoY;
 
     // Liga o controle de movimento do carro (W A S D), com grama e colisao
-    habilitarControles(carro, cena, pista, cenario.linhasCerca);
+    const controles = habilitarControles(carro, cena, pista, cenario.linhasCerca);
 
     const cronometro = criarCronometro(cena, carro);
 
     // Checkpoints da volta (caixas invisiveis).
-    criarCheckpoints(cena, pista, carro, (tipo, indice) => {
+    const checkpoints = criarCheckpoints(cena, pista, carro, (tipo, indice) => {
         if (tipo === "volta")
             cronometro.fecharVolta();
     });
+
+    function resetarVolta() {
+        const { Vector3 } = BABYLON;
+
+        carro.raiz.position.copyFrom(new Vector3(poseLargada.x, carro.raiz.position.y, poseLargada.z));
+        carro.raiz.rotation.y = poseLargada.rotacaoY;
+
+        controles.resetarMovimento();
+        checkpoints.resetarCheckpoints();
+        cronometro.resetarVolta(carro.raiz.position);
+    }
 
     // -----------------------------------------------------------------
     // Estado dia/noite (cor do ceu + intensidade das luzes do ambiente)
@@ -86,6 +103,10 @@ function criarCena(motor, canvas, tipoCarro = "superesportivo") {
         if (tecla === "j") {
             ehNoite = !ehNoite;
             aplicarPeriodo(ehNoite ? NOITE : DIA);
+        }
+
+        if (tecla === "r") {
+            resetarVolta();
         }
     });
 
