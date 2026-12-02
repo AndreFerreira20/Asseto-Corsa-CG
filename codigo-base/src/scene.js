@@ -4,11 +4,11 @@
 // lista os carros disponiveis
 const listaCarros = {
     popular: criarTwingo,
-    // superesportivo: criarSuperesportivo,
+    superesportivo: criarSuperesportivo,
     // formula: criarFormula,
 };
 
-function criarCena(motor, canvas, tipoCarro = "popular") {
+function criarCena(motor, canvas, tipoCarro = "superesportivo") {
     const cena = new BABYLON.Scene(motor);
     cena.clearColor = new BABYLON.Color3(0.6, 0.78, 0.92);
 
