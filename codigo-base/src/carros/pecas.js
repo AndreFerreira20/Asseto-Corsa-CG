@@ -33,7 +33,30 @@ function criarExtrusao(cena, raiz, nome, perfil, largura, material) {
     corpo.parent = raiz;
     corpo.convertToFlatShadedMesh();
 
-    // aqui entra vai ser o laco de UVs que hoje esta no twingo
+    // UVs pela direcao da face, senao a textura nao aparece direito
+    const posicoes = corpo.getVerticesData(BABYLON.VertexBuffer.PositionKind);
+    const normais = corpo.getVerticesData(BABYLON.VertexBuffer.NormalKind);
+    const uvs = [];
+
+    for (let i = 0; i < posicoes.length; i += 3) {
+        const x = posicoes[i];
+        const y = posicoes[i + 1];
+        const z = posicoes[i + 2];
+        
+        const normalX = Math.abs(normais[i]);
+        const normalY = Math.abs(normais[i + 1]);
+        const normalZ = Math.abs(normais[i + 2]);
+
+        if (normalZ >= normalX && normalZ >= normalY) {
+            uvs.push(x, y);   // lateral (aponta em Z)
+        } else if (normalY >= normalX) {
+            uvs.push(x, z);   // teto, capo e fundo (aponta em Y)
+        } else {
+            uvs.push(z, y);   // frente e traseira (aponta em X)
+        }
+    }
+
+    corpo.setVerticesData(BABYLON.VertexBuffer.UVKind, uvs);
 
     return corpo;
 }
