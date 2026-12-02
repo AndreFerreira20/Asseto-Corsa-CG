@@ -26,6 +26,9 @@ function criarCena(motor, canvas, tipoCarro = "popular") {
     // Cercas e arquibancadas em volta da pista.
     const cenario = criarCenario(cena, pista);
 
+    // Arvores (billboards) espalhadas no contorno externo da pista.
+    criarVegetacao(cena, pista);
+
     const carro = listaCarros[tipoCarro](cena);
 
     // Posiciona o carro sobre a linha de largada, na posicao e direcao
