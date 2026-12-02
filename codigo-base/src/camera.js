@@ -1,8 +1,9 @@
 // cameras.js
 // Cria as duas câmeras do jogo. As duas usam projecao perspectiva
 
-function criarCameras(cena, carro) {
+function criarCameras(cena, carroGenerico) {
     const { Vector3, FreeCamera, Camera } = BABYLON;
+    const carro = carroGenerico.raiz;
 
     // camera 3a pessoa
     // segue o carro por um pivo atrasado, para dar efeito fluido
@@ -14,7 +15,7 @@ function criarCameras(cena, carro) {
     pivoCamera.position.copyFrom(carro.position);
     pivoCamera.rotation.y = carro.rotation.y;
 
-    const terceiraPessoa = new FreeCamera("3a pessoa", new Vector3(-7, 3.4, 0), cena);
+    const terceiraPessoa = new FreeCamera("3a pessoa", carroGenerico.cameras.terceiraPessoa.clone(), cena);
     // terceiraPessoa.parent = carro;           // anda junto com o carro
     terceiraPessoa.parent = pivoCamera;           // anda junto com o pivo
     terceiraPessoa.rotation.y = Math.PI / 2; // olha para +X (frente do pivo)
@@ -45,7 +46,7 @@ function criarCameras(cena, carro) {
 
 
     // camera no capo
-    const capo = new FreeCamera("Capo", new Vector3(1.25, 1.2, 0), cena);
+    const capo = new FreeCamera("Capo", carroGenerico.capo.clone(), cena);
     capo.parent = carro;
     capo.rotation.y = Math.PI / 2;
     capo.rotation.x = 0.1;
