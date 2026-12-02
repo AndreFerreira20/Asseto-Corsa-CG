@@ -22,6 +22,11 @@ function criarFormula(cena) {
     const matPneu = criarMaterial(cena, "matPneuFormula", 0.07, 0.07, 0.07);
     const matFarol = criarMaterial(cena, "matFarolFormula", 0.95, 0.95, 1);
 
+    // Textura sem saturacao, multiplicada pela cor do matCorpo
+    let textura = new BABYLON.Texture("./src/assets/texturas/lataria.jpg", cena);
+    textura.level = 1.5;
+    matCorpo.diffuseTexture = textura;
+
     // ---------------------------------------------------------------------
     // Corpo central: sobe ate a entrada de ar atras da cabeca e desce no motor
 

@@ -14,12 +14,17 @@ function criarSuperesportivo(cena) {
     const metadeLargura = largura_carro / 2;
 
     // Materiais
-    const matCorpo = criarMaterial(cena, "matCorpoSuper", 0.25, 0.9, 0.05);
+    const matCorpo = criarMaterial(cena, "matCorpoSuper", 0.1, 1, 0.05);
     const matDetalhe = criarMaterial(cena, "matDetalheSuper", 0.08, 0.08, 0.09);
-    const matVidro = criarMaterial(cena, "matVidroSuper", 0.05, 0.12, 0.15);
+    const matVidro = criarMaterial(cena, "matVidroSuper", 0.05, 0.12, 0.3);
     const matPneu = criarMaterial(cena, "matPneuSuper", 0.07, 0.07, 0.07);
     const matFarol = criarMaterial(cena, "matFarolSuper", 0.95, 0.95, 1);
     const matLanterna = criarMaterial(cena, "matLanternaSuper", 0.8, 0.05, 0.05);
+
+    // Textura sem saturacao, multiplicada pela cor do matCorpo
+    let textura = new BABYLON.Texture("./src/assets/texturas/lataria.jpg", cena);
+    textura.level = 1.5;
+    matCorpo.diffuseTexture = textura;
 
     // ---------------------------------------------------------------------
     // Corpo: perfil lateral, da frente embaixo ate a traseira embaixo

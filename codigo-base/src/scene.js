@@ -8,7 +8,7 @@ const listaCarros = {
     formula: criarFormula,
 };
 
-function criarCena(motor, canvas, tipoCarro = "formula") {
+function criarCena(motor, canvas, tipoCarro = "superesportivo") {
     const cena = new BABYLON.Scene(motor);
     cena.clearColor = new BABYLON.Color3(0.6, 0.78, 0.92);
 
