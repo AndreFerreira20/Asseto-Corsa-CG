@@ -1,7 +1,14 @@
 // scene.js
 // Monta a cena (camera, luzes e chao) e coloca o Twingo dentro dela
 
-function criarCena(motor, canvas) {
+// lista os carros disponiveis
+const listaCarros = {
+    popular: criarTwingo,
+    // superesportivo: criarSuperesportivo,
+    // formula: criarFormula,
+};
+
+function criarCena(motor, canvas, tipoCarro = "popular") {
     const cena = new BABYLON.Scene(motor);
     cena.clearColor = new BABYLON.Color3(0.6, 0.78, 0.92);
 
@@ -19,10 +26,7 @@ function criarCena(motor, canvas) {
     // Cercas e arquibancadas em volta da pista.
     const cenario = criarCenario(cena, pista);
 
-    // Arvores (billboards) espalhadas no contorno externo da pista.
-    criarVegetacao(cena, pista);
-
-    const carro = criarTwingo(cena);
+    const carro = listaCarros[tipoCarro](cena);
 
     // Posiciona o carro sobre a linha de largada, na posicao e direcao
     // derivadas do tracado (ja alinhadas com a pista).
@@ -83,7 +87,7 @@ function criarCena(motor, canvas) {
     });
 
 
-    camera = criarCameras(cena, carro.raiz);
+    camera = criarCameras(cena, carro);
     window.addEventListener("keydown", (evento) => {
         const tecla = evento.key.toLocaleLowerCase();
         if (tecla === "1") cena.activeCamera = camera[0]; // capo

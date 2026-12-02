@@ -58,8 +58,8 @@ function criarCheckpoints(cena, pista, carro, aoEvento) {
     const mostra_portao = false; // true pra ver os portoes
 
     // Sensor do carro (adaptado pro twingo)
-    const sensor_comprimento = 3.5;
-    const sensor_largura = 1.6;
+    const sensor_comprimento = carro.dimensoes.comprimento;
+    const sensor_largura = carro.dimensoes.largura;
     const sensor_altura = 1;
     const sensor_y = 0.6;
 
