@@ -1,7 +1,7 @@
 // Sistema que controla o cronometro.
 // O cronometro vai contar ateh o jogador passar da
 // linha de chegada, dai entao contabiliza o tempo da volta.
-// No canto superior esquerdo mostra a atual melhor volta
+// No canto superior esquerdo mostra a melhor volta e a ultima volta
 
 // Formata o tempo para ficar apresentavel
 function formatarTempo(ms) {
@@ -12,20 +12,33 @@ function formatarTempo(ms) {
     return String(min).padStart(2, "0") + ":" + String(seg).padStart(2, "0") + "." + String(mil).padStart(3, "0");
 }
   
-function criarCronometro(cena) {
+function criarCronometro(cena, carro) {
     const elTempo = document.getElementById("hudTempo");
     const elMelhor = document.getElementById("hudMelhor");
+    const elUltima = document.getElementById("hudUltima");
 
-    let inicio = performance.now();
+    let inicio = 0;
+    let correndo = false;
     let melhor = null; // so em memoria, sem localStorage
 
+    let posicaoInicial = carro.raiz.position.clone();
+
     cena.onBeforeRenderObservable.add(() => {
-        elTempo.textContent = formatarTempo(performance.now() - inicio);
+        if (!correndo && !carro.raiz.position.equals(posicaoInicial)){
+            correndo = true;
+            inicio = performance.now();
+        }
+
+        if (correndo)
+            elTempo.textContent = formatarTempo(performance.now() - inicio);
     });
 
     // Chamar quando o evento "volta" chegar de criarCheckpoints.
     function fecharVolta() {
         const tempo = performance.now() - inicio;
+
+        // A ultima volta eh sempre atualizada; a melhor so quando bate o recorde.
+        elUltima.textContent = formatarTempo(tempo);
 
         if (melhor === null || tempo < melhor) {
             melhor = tempo;
@@ -35,5 +48,12 @@ function criarCronometro(cena) {
         inicio = performance.now();
     }
 
-    return { fecharVolta };
+    function resetarVolta(posicaoLargada) {
+        correndo = false;
+        inicio = 0;
+        posicaoInicial = posicaoLargada.clone();
+        elTempo.textContent = formatarTempo(0);
+    }
+
+    return { fecharVolta, resetarVolta };
 }

@@ -2,7 +2,7 @@
 <html lang="pt-br">
   <head>
     <meta charset="utf-8" />
-    <title>Carro Twingo - Babylon.js</title>
+    <title>Asseto Corsa - CG</title>
     <style>
       html, body {
         width: 100%;
@@ -27,11 +27,26 @@
         text-shadow: 0 0 4px #000;
       }
 
-      #hudMelhor {
+      #hudVoltas {
         position: absolute;
         top: 16px;
         left: 20px;
         font-size: 22px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+
+      .hudLinha {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .hudRotulo {
+        opacity: 0.75;
+        font-size: 16px;
       }
 
       #hudTempo {
@@ -40,35 +55,61 @@
         left: 50%;
         transform: translateX(-50%);
         font-size: 40px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        padding: 6px 18px;
       }
 
     </style>
+
     <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script src="https://cdn.babylonjs.com/gui/babylon.gui.min.js"></script>
     <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+
   </head>
   <body>
     <canvas id="renderCanvas"></canvas>
 
     <div id="hud">
-      <div id="hudMelhor">--:--.---</div>
+      <div id="hudVoltas">
+        <div class="hudLinha"><span class="hudRotulo">Melhor V.</span><span id="hudMelhor">--:--.---</span></div>
+        <div class="hudLinha"><span class="hudRotulo">Ultima V.</span><span id="hudUltima">--:--.---</span></div>
+      </div>
       <div id="hudTempo">00:00.000</div>
     </div>
 
     <script src="./src/camera.js"></script>
-    <script src="./src/car.js"></script>
+    <script src="./src/carros/pecas.js"></script>
+    <script src="./src/carros/twingo.js"></script>
+    <script src="./src/carros/superesportivo.js"></script>
+    <script src="./src/carros/formula.js"></script>
+    <script src="./src/fisica/controles.js"></script>
     <script src="./src/pista/monza.js"></script>
     <script src="./src/pista/cenario.js"></script>
+    <script src="./src/pista/vegetacao.js"></script>
     <script src="./src/corrida/checkpoints.js"></script>
     <script src="./src/corrida/cronometro.js"></script>
     <script src="./src/scene.js"></script>
+    <script src="./src/menu.js"></script>
 
     <script>
       const canvas = document.getElementById("renderCanvas");
       const motor = new BABYLON.Engine(canvas, true);
+      const hud = document.getElementById("hud");
 
-      const cena = criarCena(motor, canvas);
+      // Cena que esta sendo desenhada agora (primeiro o menu, depois o jogo)
+      let cenaAtual;
 
-      motor.runRenderLoop(() => cena.render());
+      hud.style.display = "none"; // cronometro so aparece no jogo
+
+      cenaAtual = criarMenu(motor, (tipoCarro, periodo) => {
+        cenaAtual.dispose(); // fecha o menu
+        cenaAtual = criarCena(motor, canvas, tipoCarro, periodo); // abre o jogo
+        hud.style.display = "block";
+      });
+
+      motor.runRenderLoop(() => cenaAtual.render());
       window.addEventListener("resize", () => motor.resize());
     </script>
   </body>
