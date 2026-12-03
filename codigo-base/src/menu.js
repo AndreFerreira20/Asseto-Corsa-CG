@@ -36,12 +36,39 @@ function criarMenu(motor, aoIniciar) {
     botaoIniciar.onPointerUpObservable.add(aoIniciar);
     painelInicial.addControl(botaoIniciar);
 
-    
+    // ================================================= // 
+    // Painel carros
+    const painelCarro = new StackPanel();
+    painelCarro.width = "320px";
+    painelCarro.verticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER
+    tela.addControl(painelCarro);
+
+    const botaoPopular = Button.CreateSimpleButton("botaoPopular", "Popular");
+    botaoPopular.height = "60px";
+    botaoPopular.color = "white";
+    botaoPopular.background = "#4ddd40";
+    botaoPopular.onPointerUpObservable.add(aoIniciar);
+    painelCarro.addControl(botaoPopular);
+
+    const botaoSuperesportivo = Button.CreateSimpleButton("botaoSuperesportivo", "Superesportivo");
+    botaoSuperesportivo.height = "60px";
+    botaoSuperesportivo.color = "white";
+    botaoSuperesportivo.background = "#4ddd40";
+    botaoSuperesportivo.onPointerUpObservable.add(aoIniciar);
+    painelCarro.addControl(botaoSuperesportivo);
+
+    const botaoFormula = Button.CreateSimpleButton("botaoFormula", "Fórmula");
+    botaoFormula.height = "60px";
+    botaoFormula.color = "white";
+    botaoFormula.background = "#4ddd40";
+    botaoFormula.onPointerUpObservable.add(aoIniciar);
+    painelCarro.addControl(botaoPopular);
+
+
     // ================================================= //
     // selecao de paineis
-    // Todo painel novo precisa de tela.addControl(painel) e entrar nessa lista
 
-    const paineis = [painelInicial];
+    const paineis = [painelInicial, painelCarro];
 
     // Mostra so o painel escolhido e esconde os outros
     function mostraPainel(painelEscolhido) {
