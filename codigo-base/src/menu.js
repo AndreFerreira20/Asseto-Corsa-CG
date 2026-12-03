@@ -33,36 +33,38 @@ function criarMenu(motor, aoIniciar) {
     botaoIniciar.height = "60px";
     botaoIniciar.color = "white";
     botaoIniciar.background = "#c0392b";
-    botaoIniciar.onPointerUpObservable.add(aoIniciar);
+    botaoIniciar.onPointerUpObservable.add(() => mostraPainel(painelCarro));
     painelInicial.addControl(botaoIniciar);
 
     // ================================================= // 
     // Painel carros
     const painelCarro = new StackPanel();
     painelCarro.width = "320px";
+    painelCarro.spacing = 16;
     painelCarro.verticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER
     tela.addControl(painelCarro);
 
     const botaoPopular = Button.CreateSimpleButton("botaoPopular", "Popular");
     botaoPopular.height = "60px";
     botaoPopular.color = "white";
-    botaoPopular.background = "#4ddd40";
+    botaoPopular.background = "#409f38";
     botaoPopular.onPointerUpObservable.add(aoIniciar);
     painelCarro.addControl(botaoPopular);
 
     const botaoSuperesportivo = Button.CreateSimpleButton("botaoSuperesportivo", "Superesportivo");
     botaoSuperesportivo.height = "60px";
+    botaoSuperesportivo.margin = "20px"; // botao que fica no meio
     botaoSuperesportivo.color = "white";
-    botaoSuperesportivo.background = "#4ddd40";
+    botaoSuperesportivo.background = "#409f38";
     botaoSuperesportivo.onPointerUpObservable.add(aoIniciar);
     painelCarro.addControl(botaoSuperesportivo);
 
     const botaoFormula = Button.CreateSimpleButton("botaoFormula", "Fórmula");
     botaoFormula.height = "60px";
     botaoFormula.color = "white";
-    botaoFormula.background = "#4ddd40";
+    botaoFormula.background = "#409f38";
     botaoFormula.onPointerUpObservable.add(aoIniciar);
-    painelCarro.addControl(botaoPopular);
+    painelCarro.addControl(botaoFormula);
 
 
     // ================================================= //
