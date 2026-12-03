@@ -97,6 +97,7 @@ function criarCena(motor, canvas, tipoCarro = "popular", periodo = "dia") {
         if (tecla === "1") cena.activeCamera = camera[0]; // capo
         if (tecla === "2") cena.activeCamera = camera[1]; // 360
         if (tecla === "3") cena.activeCamera = camera[2]; // 3a pessoa
+        if (tecla === "4") cena.activeCamera = camera[3]; // 3a pessoa antiga (fixa no carro)
         if (tecla === "v") cena.activeCamera = (cena.activeCamera === camera[0] ? camera[2] : camera[0]); // alterna 1a e 3a
     });
 

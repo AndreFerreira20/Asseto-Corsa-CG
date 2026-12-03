@@ -16,7 +16,6 @@ function criarCameras(cena, carroGenerico) {
     pivoCamera.rotation.y = carro.rotation.y;
 
     const terceiraPessoa = new FreeCamera("3a pessoa", carroGenerico.cameras.terceiraPessoa.clone(), cena);
-    // terceiraPessoa.parent = carro;           // anda junto com o carro
     terceiraPessoa.parent = pivoCamera;           // anda junto com o pivo
     terceiraPessoa.rotation.y = Math.PI / 2; // olha para +X (frente do pivo)
     terceiraPessoa.rotation.x = 0.22;        // inclina para baixo
@@ -51,6 +50,7 @@ function criarCameras(cena, carroGenerico) {
     capo.rotation.y = Math.PI / 2;
     capo.rotation.x = 0.1;
 
+    
     // camera 360
     const alvo360 = new BABYLON.TransformNode("alvo360", cena);
     alvo360.parent = carro;                  // acompanha o carro
@@ -65,7 +65,15 @@ function criarCameras(cena, carroGenerico) {
     camera360.inputs.removeByType("ArcRotateCameraKeyboardMoveInput"); // teclado nao mexe na camera
     camera360.attachControl(cena.getEngine().getRenderingCanvas(), true);
 
-    const cameras = [capo, camera360, terceiraPessoa];
+
+    // camera 3a pessoa antiga
+    // filha direta do carro, posicao fixa olhando para ele
+    const terceiraPessoaFixa = new FreeCamera("3a pessoa fixa", carroGenerico.cameras.terceiraPessoa.clone(), cena);
+    terceiraPessoaFixa.parent = carro;
+    terceiraPessoaFixa.rotation.y = Math.PI / 2;
+    terceiraPessoaFixa.rotation.x = 0.22;
+
+    const cameras = [capo, camera360, terceiraPessoa, terceiraPessoaFixa];
 
     // projecao perspectiva 
     for (const cam of cameras) {
