@@ -2,10 +2,15 @@
 // Tem uma camera so pra a cena renderizar e a
 // interface (botoes) desenhada por cima, usando o Babylon GUI.
 
-// aoIniciar eh chamada quando o jogador clica no botao de iniciar
+// Cena do menu inicial. Mostra os paineis de botoes (inicio, carro e dia/noite)
+// e chama aoIniciar(tipoCarro, periodo) quando o jogador escolhe a ultima opcao.
+// tipoCarro: "popular", "superesportivo" ou "formula"
+// periodo: "dia" ou "noite"
 function criarMenu(motor, aoIniciar) {
     const { Scene, Color4, Vector3, FreeCamera } = BABYLON;
     const { AdvancedDynamicTexture, Button, TextBlock, StackPanel, Control } = BABYLON.GUI;
+    let carroEscolhido = "popular";
+    let periodoEscolhido = "dia";
 
     const cenaMenu = new Scene(motor);
     cenaMenu.clearColor = new Color4(0.05, 0.06, 0.1, 1);
@@ -48,21 +53,38 @@ function criarMenu(motor, aoIniciar) {
     botaoPopular.height = "60px";
     botaoPopular.color = "white";
     botaoPopular.background = "#409f38";
-    botaoPopular.onPointerUpObservable.add(() => mostraPainel(painelDN));
+
+    botaoPopular.onPointerUpObservable.add(() => {
+        carroEscolhido = "popular";
+        mostraPainel(painelDN);
+    });
+
     painelCarro.addControl(botaoPopular);
+
 
     const botaoSuperesportivo = Button.CreateSimpleButton("botaoSuperesportivo", "Superesportivo");
     botaoSuperesportivo.height = "60px";
     botaoSuperesportivo.color = "white";
     botaoSuperesportivo.background = "#409f38";
-    botaoSuperesportivo.onPointerUpObservable.add(() => mostraPainel(painelDN));
+
+    botaoSuperesportivo.onPointerUpObservable.add(() => {
+        carroEscolhido = "superesportivo";
+        mostraPainel(painelDN);
+    });
+
     painelCarro.addControl(botaoSuperesportivo);
+
 
     const botaoFormula = Button.CreateSimpleButton("botaoFormula", "Fórmula");
     botaoFormula.height = "60px";
     botaoFormula.color = "white";
     botaoFormula.background = "#409f38";
-    botaoFormula.onPointerUpObservable.add(() => mostraPainel(painelDN));
+
+    botaoFormula.onPointerUpObservable.add(() => {
+        carroEscolhido = "formula";
+        mostraPainel(painelDN);
+    });
+
     painelCarro.addControl(botaoFormula);
 
 
@@ -78,14 +100,25 @@ function criarMenu(motor, aoIniciar) {
     botaoDia.height = "60px";
     botaoDia.color = "black";
     botaoDia.background = "#d7c52a";
-    botaoDia.onPointerUpObservable.add(aoIniciar);
+
+    botaoDia.onPointerUpObservable.add(() => {
+        periodoEscolhido = "dia";
+        aoIniciar(carroEscolhido, periodoEscolhido);
+    });
+
     painelDN.addControl(botaoDia);
+
 
     const botaoNoite = Button.CreateSimpleButton("botaoNoite", "Noite");
     botaoNoite.height = "60px";
     botaoNoite.color = "white";
     botaoNoite.background = "#174261";
-    botaoNoite.onPointerUpObservable.add(aoIniciar);
+
+    botaoNoite.onPointerUpObservable.add(() => {
+        periodoEscolhido = "noite";
+        aoIniciar(carroEscolhido, periodoEscolhido);
+    });
+    
     painelDN.addControl(botaoNoite);
 
 

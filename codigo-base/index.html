@@ -82,8 +82,8 @@
       hud.style.display = "none"; // cronometro so aparece no jogo
 
       cenaAtual = criarMenu(motor, () => {
-        cenaAtual.dispose();                   // fecha o menu
-        cenaAtual = criarCena(motor, canvas);  // abre o jogo
+        cenaAtual.dispose(); // fecha o menu
+        cenaAtual = criarCena(motor, canvas, tipoCarro, periodo); // abre o jogo
         hud.style.display = "block";
       });
 
