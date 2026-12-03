@@ -8,7 +8,7 @@ const listaCarros = {
     formula: criarFormula,
 };
 
-function criarCena(motor, canvas, tipoCarro = "superesportivo") {
+function criarCena(motor, canvas, tipoCarro = "popular", periodo = "dia") {
     const cena = new BABYLON.Scene(motor);
     cena.clearColor = new BABYLON.Color3(0.6, 0.78, 0.92);
 
@@ -78,42 +78,22 @@ function criarCena(motor, canvas, tipoCarro = "superesportivo") {
         solLigado: false,
     };
 
-    let ehNoite = false;
-
     function aplicarPeriodo(periodo) {
         cena.clearColor = periodo.ceu;
         luzAmbiente.intensity = periodo.ambiente;
         luzSol.setEnabled(periodo.solLigado);
     }
 
-    // Controle das luzes por tecla
-    //   H -> liga/desliga os dois farois do carro
-    //   J -> alterna entre dia e noite (ceu + sol + ambiente)
-    window.addEventListener("keydown", (evento) => {
-        const tecla = evento.key.toLowerCase();
+    aplicarPeriodo(periodo === "noite" ? NOITE : DIA);
 
-        if (tecla === "h") {
-            // Inverte o estado atual dos farois (usa o primeiro como referencia)
-            const ligar = !carro.luzesFarois[0].isEnabled();
-            for (const farol of carro.luzesFarois) {
-                farol.setEnabled(ligar);
-            }
-        }
-
-        if (tecla === "j") {
-            ehNoite = !ehNoite;
-            aplicarPeriodo(ehNoite ? NOITE : DIA);
-        }
-
-        if (tecla === "r") {
-            resetarVolta();
-        }
-    });
-
+    for (const farol of carro.luzesFarois) {
+        farol.setEnabled(periodo === "noite");
+    }
 
     camera = criarCameras(cena, carro);
     window.addEventListener("keydown", (evento) => {
         const tecla = evento.key.toLocaleLowerCase();
+        if (tecla === "r") resetarVolta();
         if (tecla === "1") cena.activeCamera = camera[0]; // capo
         if (tecla === "2") cena.activeCamera = camera[1]; // 360
         if (tecla === "3") cena.activeCamera = camera[2]; // 3a pessoa
