@@ -142,10 +142,10 @@ function criarTwingo(cena) {
         luzesFarois,
         dimensoes: { comprimento: 3.5, largura: LARGURA },
         direcao: {
-            aceleracao: 9.0,
+            aceleracao: 7.5,
             velMaxima: 27.0,
             velMaxRe: 10.0,
-            atrito: 10.0,
+            atrito: 11.0,
             freio: 36.0,
             velEsterco: 2.7,
             velEstercoMin: 8.0,
