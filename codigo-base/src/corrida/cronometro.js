@@ -1,7 +1,7 @@
 // Sistema que controla o cronometro.
 // O cronometro vai contar ateh o jogador passar da
 // linha de chegada, dai entao contabiliza o tempo da volta.
-// No canto superior esquerdo mostra a atual melhor volta
+// No canto superior esquerdo mostra a melhor volta e a ultima volta
 
 // Formata o tempo para ficar apresentavel
 function formatarTempo(ms) {
@@ -15,6 +15,7 @@ function formatarTempo(ms) {
 function criarCronometro(cena, carro) {
     const elTempo = document.getElementById("hudTempo");
     const elMelhor = document.getElementById("hudMelhor");
+    const elUltima = document.getElementById("hudUltima");
 
     let inicio = 0;
     let correndo = false;
@@ -35,6 +36,9 @@ function criarCronometro(cena, carro) {
     // Chamar quando o evento "volta" chegar de criarCheckpoints.
     function fecharVolta() {
         const tempo = performance.now() - inicio;
+
+        // A ultima volta eh sempre atualizada; a melhor so quando bate o recorde.
+        elUltima.textContent = formatarTempo(tempo);
 
         if (melhor === null || tempo < melhor) {
             melhor = tempo;

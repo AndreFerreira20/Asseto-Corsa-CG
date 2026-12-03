@@ -27,11 +27,26 @@
         text-shadow: 0 0 4px #000;
       }
 
-      #hudMelhor {
+      #hudVoltas {
         position: absolute;
         top: 16px;
         left: 20px;
         font-size: 22px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+
+      .hudLinha {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .hudRotulo {
+        opacity: 0.75;
+        font-size: 16px;
       }
 
       #hudTempo {
@@ -40,6 +55,10 @@
         left: 50%;
         transform: translateX(-50%);
         font-size: 40px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        padding: 6px 18px;
       }
 
     </style>
@@ -50,7 +69,10 @@
     <canvas id="renderCanvas"></canvas>
 
     <div id="hud">
-      <div id="hudMelhor">--:--.---</div>
+      <div id="hudVoltas">
+        <div class="hudLinha"><span class="hudRotulo">Melhor V.</span><span id="hudMelhor">--:--.---</span></div>
+        <div class="hudLinha"><span class="hudRotulo">Ultima V.</span><span id="hudUltima">--:--.---</span></div>
+      </div>
       <div id="hudTempo">00:00.000</div>
     </div>
 
