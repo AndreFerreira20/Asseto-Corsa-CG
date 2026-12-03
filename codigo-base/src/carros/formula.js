@@ -152,8 +152,8 @@ function criarFormula(cena) {
         luzesFarois,
         dimensoes: { comprimento: 5.0, largura: largura_carro },
         direcao: {
-            aceleracao: 18.0,
-            velMaxima: 48.0,
+            aceleracao: 21.0,
+            velMaxima: 50.0,
             velMaxRe: 8.0,
             atrito: 9.0,
             freio: 55.0,

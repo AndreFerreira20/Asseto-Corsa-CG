@@ -153,5 +153,6 @@ function criarCheckpoints(cena, pista, carro, aoEvento) {
         caixas,
         proximoIndice: () => proximo,
         totalPortoes: portoes.length,
+        resetarCheckpoints: () => { proximo = 0; },
     };
 }

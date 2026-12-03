@@ -178,8 +178,8 @@ function criarPistaMonza(cena) {
     const matAsfalto = new BABYLON.StandardMaterial("matAsfaltoMonza", cena);
     const texAsfalto = new BABYLON.Texture(PASTA_TEXTURAS + "asfalto_polyhaven.jpg", cena);
     // Escala a repeticao pela largura e pelo numero de pontos (nao estica).
-    texAsfalto.uScale = LARGURA_PISTA / REPETICAO_ASFALTO;
-    texAsfalto.vScale = pontosCaminho.length / REPETICAO_ASFALTO;
+    texAsfalto.uScale = (pontosCaminho.length * ESPACAMENTO) / REPETICAO_ASFALTO;
+    texAsfalto.vScale = LARGURA_PISTA / REPETICAO_ASFALTO;
     matAsfalto.diffuseTexture = texAsfalto;
     matAsfalto.specularColor = new BABYLON.Color3(0, 0, 0);
     asfalto.material = matAsfalto;
