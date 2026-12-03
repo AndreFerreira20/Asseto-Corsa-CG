@@ -48,29 +48,51 @@ function criarMenu(motor, aoIniciar) {
     botaoPopular.height = "60px";
     botaoPopular.color = "white";
     botaoPopular.background = "#409f38";
-    botaoPopular.onPointerUpObservable.add(aoIniciar);
+    botaoPopular.onPointerUpObservable.add(() => mostraPainel(painelDN));
     painelCarro.addControl(botaoPopular);
 
     const botaoSuperesportivo = Button.CreateSimpleButton("botaoSuperesportivo", "Superesportivo");
     botaoSuperesportivo.height = "60px";
-    botaoSuperesportivo.margin = "20px"; // botao que fica no meio
     botaoSuperesportivo.color = "white";
     botaoSuperesportivo.background = "#409f38";
-    botaoSuperesportivo.onPointerUpObservable.add(aoIniciar);
+    botaoSuperesportivo.onPointerUpObservable.add(() => mostraPainel(painelDN));
     painelCarro.addControl(botaoSuperesportivo);
 
     const botaoFormula = Button.CreateSimpleButton("botaoFormula", "Fórmula");
     botaoFormula.height = "60px";
     botaoFormula.color = "white";
     botaoFormula.background = "#409f38";
-    botaoFormula.onPointerUpObservable.add(aoIniciar);
+    botaoFormula.onPointerUpObservable.add(() => mostraPainel(painelDN));
     painelCarro.addControl(botaoFormula);
+
+
+    // ================================================= // 
+    // Painel dia / noite
+    const painelDN = new StackPanel();
+    painelDN.width = "320px";
+    painelDN.spacing = 16;
+    painelDN.verticalAlignment = Control.VERTICAL_ALIGNMENT_CENTER
+    tela.addControl(painelDN);
+
+    const botaoDia = Button.CreateSimpleButton("botaoDia", "Dia");
+    botaoDia.height = "60px";
+    botaoDia.color = "black";
+    botaoDia.background = "#d7c52a";
+    botaoDia.onPointerUpObservable.add(aoIniciar);
+    painelDN.addControl(botaoDia);
+
+    const botaoNoite = Button.CreateSimpleButton("botaoNoite", "Noite");
+    botaoNoite.height = "60px";
+    botaoNoite.color = "white";
+    botaoNoite.background = "#174261";
+    botaoNoite.onPointerUpObservable.add(aoIniciar);
+    painelDN.addControl(botaoNoite);
 
 
     // ================================================= //
     // selecao de paineis
 
-    const paineis = [painelInicial, painelCarro];
+    const paineis = [painelInicial, painelCarro, painelDN];
 
     // Mostra so o painel escolhido e esconde os outros
     function mostraPainel(painelEscolhido) {
